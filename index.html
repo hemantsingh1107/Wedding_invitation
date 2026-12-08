@@ -221,9 +221,9 @@ async function run(tk){
 const al=()=>auto&&tk===tok,w=async ms=>{for(let x=0;x<ms;x+=200){if(!al())return 0;await sleep(200)}return 1},go=k=>secs[k].scrollIntoView({behavior:'smooth'});
 let c=Math.round(main.scrollTop/main.clientHeight);
 if(c>=3){go(0);if(!await w(1400))return;c=0}
-if(c<=0){if(!done){if(!await w(1000))return;reveal();if(!await w(4000))return}else if(!await w(2500))return;c=1;go(1);if(!await w(1300))return}
-if(c==1){const d=[3000,3000,8000];for(let k=G1.idx();k<3;k++){G1.go(k);if(!await w(d[k]))return}c=2;go(2);if(!await w(1300))return}
-if(c==2){for(let k=G2.idx();k<5;k++){G2.go(k);if(!await w(4000))return}go(3)}
+if(c<=0){if(!done){if(!await w(1500))return;reveal();if(!await w(6500))return}else if(!await w(2500))return;c=1;go(1);if(!await w(1300))return}
+if(c==1){const d=[5500,5500,11000];for(let k=G1.idx();k<3;k++){G1.go(k);if(!await w(d[k]))return}c=2;go(2);if(!await w(1300))return}
+if(c==2){for(let k=G2.idx();k<5;k++){G2.go(k);if(!await w(6500))return}go(3)}
 auto=0;abt()}
 const app=$('#app');
 function fit(){const h=window.innerHeight;app.style.height=h+'px';app.style.width=Math.min(window.innerWidth,h*9/16)+'px';paper.style.setProperty('--H',H()+'px');if(done)paper.style.height=H()+'px';if(!(window.CSS&&CSS.supports&&CSS.supports('aspect-ratio','3/4')))document.querySelectorAll('.pf').forEach(p=>{p.style.width=Math.round(p.offsetHeight*.75)+'px'})}
